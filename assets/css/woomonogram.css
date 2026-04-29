@@ -1,0 +1,169 @@
+/**
+ * WooMonogram — Frontend Styles
+ * Loaded only on single-product pages where monogram is enabled.
+ */
+
+/* 1. Cart form layout (flex with quantity + button) */
+.woocommerce .column_product_cart_button form.cart:has(.woomonogram-wrap),
+.woocommerce .mfn-product-add-to-cart form.cart:has(.woomonogram-wrap),
+.woocommerce .column_product_cart_button form.cart.woomonogram-form,
+.woocommerce .mfn-product-add-to-cart form.cart.woomonogram-form,
+form.cart.woomonogram-form {
+    align-items: flex-start !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    column-gap: 10px;
+    row-gap: 20px;
+}
+
+.woocommerce .column_product_cart_button form.cart.woomonogram-form > .quantity,
+.woocommerce .mfn-product-add-to-cart form.cart.woomonogram-form > .quantity,
+.woocommerce form.cart.woomonogram-form > .quantity,
+.woocommerce form.cart:has(.woomonogram-wrap) > .quantity {
+    flex: 0 0 130px !important;
+    float: none !important;
+    order: 2;
+    width: 130px !important;
+}
+
+.woocommerce .column_product_cart_button form.cart.woomonogram-form > button.single_add_to_cart_button,
+.woocommerce .mfn-product-add-to-cart form.cart.woomonogram-form > button.single_add_to_cart_button,
+.woocommerce form.cart.woomonogram-form > button.single_add_to_cart_button,
+.woocommerce form.cart.woomonogram-form > .single_add_to_cart_button,
+.woocommerce form.cart:has(.woomonogram-wrap) > button.single_add_to_cart_button,
+.woocommerce form.cart:has(.woomonogram-wrap) > .single_add_to_cart_button {
+    flex: 0 0 auto !important;
+    float: none !important;
+    margin-left: 0 !important;
+    margin-top: 0 !important;
+    order: 3;
+    width: auto !important;
+}
+
+/* 2. Monogram wrapper */
+.woomonogram-wrap {
+    clear: both;
+    display: block;
+    flex: 0 0 100%;
+    margin: 0;
+    max-width: 100%;
+    order: 1;
+    padding: 0;
+    width: 100%;
+}
+
+/* 3. Initials label and required/optional suffix */
+.woomonogram-label {
+    font-size: .75em;
+    font-weight: 600;
+    letter-spacing: .15em;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.woomonogram-label--position {
+    margin: 20px 0 10px;
+}
+
+.woomonogram-label--required {
+    font-weight: 400;
+    margin-left: 6px;
+}
+
+/* 4. Initials input */
+.woomonogram-initials-input {
+    background: #fff;
+    border: 1px solid #d0d0d0;
+    font-size: 1.05em;
+    letter-spacing: .25em;
+    outline: none;
+    padding: 10px 14px;
+    text-transform: uppercase;
+    width: 140px;
+}
+
+/* 5. Position panel (hidden until initials entered) */
+.woomonogram-position-panel[hidden] {
+    display: none !important;
+}
+
+/* 6. Position options (radio cards with images) */
+.woomonogram-positions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.woomonogram-pos-option {
+    border: 1px solid rgba(15, 74, 56, .14);
+    box-sizing: border-box;
+    cursor: pointer;
+    flex: 0 0 calc(50% - 6px);
+    max-width: 160px;
+    opacity: .38;
+    padding: 10px 8px;
+    position: relative;
+    text-align: center;
+    transition: opacity .28s ease, filter .28s ease, transform .28s ease, border-color .28s ease;
+}
+
+.woomonogram-pos-option.woomonogram-pos-active {
+    filter: none;
+    opacity: 1;
+    transform: translateY(-1px);
+}
+
+.woomonogram-pos-option__label {
+    display: block;
+    font-size: .65em;
+    font-weight: 600;
+    letter-spacing: .1em;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.woomonogram-pos-option__image {
+    display: block;
+    height: auto;
+    margin: 0 auto;
+    max-width: 130px;
+    width: 100%;
+}
+
+.woomonogram-pos-radio {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* 7. Cart remove action */
+.woomonogram-remove-monogram {
+    color: #888;
+    display: inline-block;
+    font-size: .85em;
+    margin-top: 6px;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.woomonogram-remove-monogram:hover {
+    color: #c33;
+    text-decoration: underline;
+}
+
+/* 8. Mobile breakpoint */
+@media only screen and (max-width: 767px) {
+    .woocommerce .column_product_cart_button form.cart.woomonogram-form > .quantity,
+    .woocommerce .mfn-product-add-to-cart form.cart.woomonogram-form > .quantity,
+    .woocommerce form.cart.woomonogram-form > .quantity,
+    .woocommerce form.cart:has(.woomonogram-wrap) > .quantity {
+        flex-basis: 127px !important;
+        width: 127px !important;
+    }
+}

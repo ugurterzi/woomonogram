@@ -1,0 +1,38 @@
+# WordPress core
+wp-config.php
+wp-content/uploads/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / editor
+.idea/
+.vscode/
+*.sublime-workspace
+*.sublime-project
+.project
+.settings/
+*.swp
+*~
+
+# Logs
+*.log
+debug.log
+
+# Temp / build
+node_modules/
+vendor/
+*.zip
+*.tmp
+*.bak
+
+# Compiled translation files are committed (admins on shared hosting can't run msgfmt).
+# If you regenerate them locally, commit the new versions.
+# (No exclusion line for *.mo — they ARE committed)
+
+# Local environment
+.env
+.env.local
+.htaccess.local

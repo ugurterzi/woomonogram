@@ -1,0 +1,19 @@
+<wpml-config>
+  <custom-fields>
+    <!-- Master-controlled fields: copy from default language to translations. -->
+    <custom-field action="copy">woomonogram_enable</custom-field>
+    <custom-field action="copy">woomonogram_required</custom-field>
+    <custom-field action="copy">woomonogram_price</custom-field>
+    <custom-field action="copy">woomonogram_maxchars</custom-field>
+    <custom-field action="copy">woomonogram_pos1_image</custom-field>
+    <custom-field action="copy">woomonogram_pos2_image</custom-field>
+    <custom-field action="copy">woomonogram_pos3_image</custom-field>
+    <custom-field action="copy">woomonogram_pos4_image</custom-field>
+
+    <!-- Translatable fields: labels can be translated per language. -->
+    <custom-field action="translate">woomonogram_pos1_label</custom-field>
+    <custom-field action="translate">woomonogram_pos2_label</custom-field>
+    <custom-field action="translate">woomonogram_pos3_label</custom-field>
+    <custom-field action="translate">woomonogram_pos4_label</custom-field>
+  </custom-fields>
+</wpml-config>
