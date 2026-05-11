@@ -1072,11 +1072,17 @@ function woomonogram_register_wpml_strings( $post_id ) {
     $post_id = woomonogram_master_product_id( $post_id );
     if ( ! woomonogram_get_acf_value( 'woomonogram_enable', $post_id ) ) return;
 
+    $source_language = woomonogram_default_language();
+
     for ( $i = 1; $i <= 4; $i++ ) {
         $label = woomonogram_get_acf_value( "woomonogram_pos{$i}_label", $post_id );
         if ( ! empty( $label ) ) {
-            // Register with WPML — context = woomonogram, name = unique string key
-            do_action( 'wpml_register_single_string', 'woomonogram', woomonogram_position_string_name( $post_id, $i ), $label );
+            // Product-entered labels belong to the site's default language, not the current admin UI language.
+            if ( $source_language ) {
+                do_action( 'wpml_register_single_string', 'woomonogram', woomonogram_position_string_name( $post_id, $i ), $label, false, $source_language );
+            } else {
+                do_action( 'wpml_register_single_string', 'woomonogram', woomonogram_position_string_name( $post_id, $i ), $label );
+            }
         }
     }
 
